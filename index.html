@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جــمــيــله شــهــر اكــتــوبــر 🎂💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fff0f6 0%, #ffe2ee 55%, #ffcce0 100%);
+      color: #3d1828;
+      overflow-x: hidden;
+    }
+
+    /* شاشة الظرف والورقة الداخلية */
+    #lockScreen {
+      min-height: 100vh;
+      background: linear-gradient(150deg, #ff7aa2 0%, #e91e63 58%, #7b0b3c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 375px;
+      background: #ffd6e6;
+      border: 2.5px solid #e5be53;
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 22px 48px rgba(55, 0, 20, 0.38);
+      text-align: center;
+    }
+
+    .open-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #ff9ebb 0%, #f06292 100%);
+      border: 2px solid #e5be53;
+      border-radius: 18px;
+      padding: 26px 14px;
+      cursor: pointer;
+      color: #5c0932;
+      box-shadow: 0 10px 22px rgba(136, 14, 79, 0.22);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .seal {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6cc, #d4af37 72%, #8a6610);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      border: 2px solid #fff9e0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .open-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .open-sub {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 5px;
+      color: #7d1145;
+      pointer-events: none;
+    }
+
+    #paperBox {
+      display: none;
+      background: #fffdf9;
+      border: 1.5px solid #e5be53;
+      border-radius: 18px;
+      padding: 22px 16px;
+      margin-top: 6px;
+      box-shadow: 0 12px 26px rgba(70, 0, 28, 0.18);
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 50px;
+      border: 2px solid #f48fb1;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: #880e4f;
+      outline: none;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .pass-input:focus {
+      border-color: #c2185b;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ec407a, #9c0d48);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.3);
+    }
+
+    .err-msg {
+      color: #c62828;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 10px;
+      min-height: 22px;
+    }
+
+    /* الصفحة الثانية */
+    #mainPage {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 26px 16px 46px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .title {
+      font-size: 1.72rem;
+      font-weight: 800;
+      color: #c2185b;
+      margin-bottom: 8px;
+    }
+
+    .counter-head {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #7b1fa2;
+      margin-bottom: 14px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .counter-item {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(194, 24, 91, 0.12);
+      border: 1px solid rgba(255, 182, 193, 0.7);
+    }
+
+    .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #c2185b;
+    }
+
+    .lbl {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #7c4d61;
+    }
+
+    /* ركن الأغنية الفخم بالقرص الدوار */
+    .music-card {
+      background: linear-gradient(135deg, #fffafd 0%, #ffeaf2 55%, #fff6e5 100%);
+      border-radius: 60px;
+      padding: 10px 14px;
+      margin: 22px 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 30px rgba(194, 24, 91, 0.18), inset 0 0 0 1.6px rgba(212, 175, 55, 0.65);
+    }
+
+    .disc {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(#ff5c8a, #d4af37, #c2185b, #f7df8b, #ff5c8a);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .disc img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      animation: spinDisc 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .disc.spinning img {
+      animation-play-state: running;
+    }
+
+    .disc-dot {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #c2185b;
+      z-index: 2;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-name {
+      flex: 1;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #880e4f;
+    }
+
+    .music-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid #fff1bd;
+      background: linear-gradient(135deg, #ec407a, #880e4f);
+      color: #ffffff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 5px 14px rgba(194, 24, 91, 0.3);
+    }
+
+    /* الصور والكلام */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(194, 24, 91, 0.13);
+      border: 1px solid rgba(255, 192, 203, 0.65);
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+    }
+
+    .card-text {
+      padding: 18px 18px;
+      text-align: center;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.85;
+      color: #4a1c30;
+      border-top: 2px solid #fce4ec;
+      white-space: pre-line;
+    }
+
+    /* واتساب والتوقيع */
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .sign {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 24px;
+      padding: 12px 26px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.75;
+      color: #880e4f;
+      box-shadow: 0 6px 16px rgba(194, 24, 91, 0.09);
+    }
+  </style>
+</head>
+<body>
+
+  <section id="lockScreen">
+    <div class="envelope-card">
+      <button type="button" class="open-btn" id="openBtn" onclick="openEnvelope()">
+        <div class="seal">🎂</div>
+        <div class="open-title">دوسي هنا يا 𝑮𝒂𝒏𝒂</div>
+        <div class="open-sub">اضغطي لفتح ظرف عيد الميلاد ✨💖</div>
+      </button>
+
+      <div id="paperBox">
+        <input
+          type="password"
+          id="passInput"
+          class="pass-input"
+          placeholder="𝑮𝒂𝒏𝒂"
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter') checkPassword()"
+        />
+        <button type="button" class="submit-btn" onclick="checkPassword()">دوسي هنا يا صحبتي</button>
+        <div id="errMsg" class="err-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <main id="mainPage">
+    <header class="header">
+      <h1 class="title">✨ جــمــيــله شــهــر اكــتــوبــر 💖👑</h1>
+      <div class="counter-head">اجمل من يتم الــ17 🤍✨</div>
+
+      <div class="counter-grid">
+        <div class="counter-item">
+          <div class="num" id="sec">00</div>
+          <div class="lbl">ثانية</div>
+        </div>
+        <div class="counter-item">
+          <div class="num" id="min">00</div>
+          <div class="lbl">دقيقة</div>
+        </div>
+        <div class="counter-item">
+          <div class="num" id="hr">00</div>
+          <div class="lbl">ساعة</div>
+        </div>
+        <div class="counter-item">
+          <div class="num" id="day">00</div>
+          <div class="lbl">يوم</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="music-card">
+      <div class="disc" id="disc">
+        <img src="IMG-20261206-WA0030.jpg" alt="صورة القرص" />
+        <div class="disc-dot"></div>
+      </div>
+      <div class="music-name">موسيقى عيد ميلاد 𝑮𝒂𝒏𝒂 💖🎂</div>
+      <button type="button" class="music-btn" id="musicBtn" onclick="toggleAudio()">▶</button>
+      <audio id="audio" src="ssstik.io_1790955861239.mp3" loop preload="auto"></audio>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <img src="IMG-20261206-WA0031.jpg" alt="صورة 1" />
+        <p class="card-text">اللهم اني استودعك كل السنين التي مضت من عمري بأن تغفرها لي وتعفو عني، وأن تبارك لي في أيامى القادمه ربي إني لا أعلم خفايا عامي الجديد و لكني أثق بأنك قدرت لي الخير، ربي أستودعتك حياتي فأكتب لي السعادة  ، اللهم أجعله عام خير وحقق لي ما اتمنى 🤍🌸💝
+اللهم غيرني بما تريد واختر لي ماتشاء 💙💗✨.فاللهم اني سلمتك امري في الدنيا ف اجعل دنياي كما تحب واخرتي برحمتك💓 🤍✨
+اللهم إني أستودعك بعمري خيرًا فـ اغفر لي ما مضي وبارك فيما هو آتِ 
+فاللهُم اجعلني خفيف الظل طيّب الأثر لا أُضِر ولا أُضَر وارزقني حُسن الذِكر والسيره الطيبه واجعلني ممن يمُر كريماً بلا ضرر ❤️‍🔥🤍💙✨🍯</p>
+      </article>
+
+      <article class="card">
+        <img src="IMG-20261206-WA0030.jpg" alt="صورة 2" />
+        <p class="card-text">عيد ميلادي.. ال 17 🦋🦋
+
+لقد اتممت عاما جديدا وانا في زحامٍ من النعم ❤️ 
+اللهم اني استودعك عام مضى من عُمري فاغفر لي ماكان فيه وبارك لي في عامي الجديد واجعل القادم من حياتي أجمل واكتب لي الخير في كل أموري 🤍 
+اللهم عامآ  من الرضا والقناعه واجعلني بك اغنى واقوى 🌸
+
+ربيٰ لا أعلَم خَفايا عآميَ  ولَكني اثقْ بِأنگ قَدرتَ ليِ الخَير .. 
+  .. ربي أستودِعك حيآتي فأكتُب ليَ السعادة 🤍
+
+اللّهُمّ إنّي استودعتك أقداري فجمّلها لي بما شئت 🌸♥️🤍</p>
+      </article>
+
+      <article class="card">
+        <img src="IMG-20261206-WA0029.jpg" alt="صورة 3" />
+        <p class="card-text">🎉 20/10/2027 🎉</p>
+      </article>
+
+      <article class="card">
+        <img src="IMG-20261206-WA0028.jpg" alt="صورة 4" />
+        <p class="card-text">🎊 20/10/2027 🎊</p>
+      </article>
+
+      <article class="card">
+        <img src="IMG-20261205-WA0007.jpg" alt="صورة 5" />
+        <p class="card-text">🎂 20/10/2027 🎂</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <a
+        href="https://api.whatsapp.com/send?phone=+201155852870&text=%D8%B9%D8%A7%D9%88%D8%B2%D8%A9%20%D8%B2%D9%8A%20%D8%AC%D9%86%D9%8A"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-btn"
+      >
+        <span>تواصل واتساب 💬💚</span>
+      </a>
+
+      <div class="sign">
+        من 𝑯𝒐𝒔𝒔𝒂𝒎 لـــ 𝑮𝒂𝒏𝒂<br />
+        01155852870
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function openEnvelope() {
+      document.getElementById('openBtn').style.display = 'none';
+      document.getElementById('paperBox').style.display = 'block';
+      document.getElementById('passInput').focus();
+    }
+
+    function playAudio() {
+      var audio = document.getElementById('audio');
+      var btn = document.getElementById('musicBtn');
+      var disc = document.getElementById('disc');
+      audio.play().then(function () {
+        btn.textContent = '❚❚';
+        disc.classList.add('spinning');
+      }).catch(function () {
+        btn.textContent = '▶';
+        disc.classList.remove('spinning');
+      });
+    }
+
+    function toggleAudio() {
+      var audio = document.getElementById('audio');
+      var btn = document.getElementById('musicBtn');
+      var disc = document.getElementById('disc');
+      if (audio.paused) {
+        playAudio();
+      } else {
+        audio.pause();
+        btn.textContent = '▶';
+        disc.classList.remove('spinning');
+      }
+    }
+
+    function checkPassword() {
+      var val = document.getElementById('passInput').value.trim();
+      var err = document.getElementById('errMsg');
+      if (val === 'Gana10') {
+        err.textContent = '';
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('mainPage').style.display = 'block';
+        window.scrollTo(0, 0);
+        playAudio();
+      } else {
+        err.textContent = 'الباسورد غلط يا قلبي';
+      }
+    }
+
+    // عداد تنازلي لتاريخ 20/10/2027
+    var targetDate = new Date(2027, 9, 20, 0, 0, 0).getTime(); // شهر 9 في JS هو أكتوبر
+    function updateCountdown() {
+      var now = Date.now();
+      var diff = targetDate > now ? targetDate - now : 0;
+      var days = Math.floor(diff / 86400000);
+      var hours = Math.floor((diff % 86400000) / 3600000);
+      var minutes = Math.floor((diff % 3600000) / 60000);
+      var seconds = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('day').textContent = days < 10 ? '0' + days : days;
+      document.getElementById('hr').textContent = hours < 10 ? '0' + hours : hours;
+      document.getElementById('min').textContent = minutes < 10 ? '0' + minutes : minutes;
+      document.getElementById('sec').textContent = seconds < 10 ? '0' + seconds : seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
